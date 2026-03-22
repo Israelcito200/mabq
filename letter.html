@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta de Amor — Flores Amarillas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <header class="card-header">
+        <h1>Para mi amor</h1>
+        <p class="subtitle">Que la vida me siga llenando de bonitos momentos contigo</p>
+      </header>
+
+      <main class="card-body">
+        <p class="note">Toca a Luck :)</p>
+
+        <div id="stamp" class="stamp" role="button" aria-label="Toca aquí">
+          <img id="stampImg" class="stamp-img" src="resources/pp.png" alt="pinguino - toca aqui">
+          <div class="stamp-label">TOCA AQUÍ</div>
+        </div>
+
+        
+
+        <div class="scene">
+          <div id="petal-layer" class="petal-layer"></div>
+          <div id="tree" class="tree">
+            <!-- SVG trunk + branches: paths will be 'drawn' via CSS animation -->
+            <svg id="treeSvg" viewBox="0 0 360 240" width="360" height="240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <filter id="svgShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+                  </filter>
+              </defs>
+              <!-- Main trunk image (user-provided) -->
+              <image id="trunkImage" href="resources/trunk.png" x="0" y="0" width="360" height="240" preserveAspectRatio="xMidYMax meet" filter="url(#svgShadow)"/>
+              <!-- branches removed: using full trunk image instead -->
+              <g id="flowersGroup"></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="message">
+          <p id="love-text">Mi amor por ti nace y florece cada día. ❤️</p>
+        </div>
+      </main>
+
+      <footer class="card-footer">
+        <small>Con todo mi cariño — Israel</small>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

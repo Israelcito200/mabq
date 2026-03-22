@@ -1,0 +1,70 @@
+/* Estilos generales */
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#2b0216 0%, #180013 60%); color:#222; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+.page{width:100%; max-width:920px}
+.card{background:linear-gradient(180deg,#fff7ef,#fff3e6); border-radius:20px; padding:28px; box-shadow:0 10px 30px rgba(0,0,0,0.35);}
+.card-header h1{margin:0; font-size:1.8rem; color:#7A4B2A}
+.subtitle{margin:6px 0 12px; color:#705047}
+.note{color:#5c4b48}
+
+/* Controls */
+/* controls removed (edit mode reverted) */
+
+/* Sello interactivo */
+.stamp{width:120px;height:120px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s ease, box-shadow .2s;box-shadow:0 4px 12px rgba(122,75,42,0.12);background:transparent}
+.stamp:hover{transform:translateY(-4px) rotate(-2deg)}
+.stamp.used{opacity:.6;transform:scale(.98);pointer-events:none}
+.flower-svg{width:100%;height:100%}
+
+/* Imagen del sello (pingüino) */
+.stamp-img{width:88px;height:88px;object-fit:contain;border-radius:12px;display:block}
+.stamp-label{position:absolute;margin-top:84px;font-weight:700;color:#7A4B2A;font-size:12px}
+
+/* Escena del árbol */
+.scene{position:relative;height:260px;margin-top:18px;overflow:visible}
+.petal-layer{position:absolute;inset:0;pointer-events:none}
+.tree{position:relative;width:360px;height:240px;margin:0 auto;}
+#trunk{position:absolute;left:50%;bottom:10px;width:20px;height:0;background:#7A4B2A;border-radius:10px;transform:translateX(-50%);box-shadow:inset -2px 0 0 rgba(0,0,0,0.08)}
+/* SVG trunk/branches drawing animation */
+#treeSvg{display:block;margin:0 auto}
+#trunk{display:none}
+
+/* branch path drawing removed (using trunk image) */
+
+/* filled trunk image growth (scale from bottom) */
+/* slower, smoother trunk reveal */
+#trunkImage{transform-origin:center bottom;transform:scaleY(0);transition:transform 1600ms cubic-bezier(.22,.8,.25,1);transform-box:fill-box}
+.grow-fill{transform:scaleY(1) !important}
+
+/* Pétalos que caen */
+.petal{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff8c0, #ffd23f 40%, #ffb200);filter:drop-shadow(0 2px 2px rgba(0,0,0,0.12));opacity:0.95}
+@keyframes fall{0%{transform:translateY(-20vh) rotate(0) translateX(0);opacity:1}100%{transform:translateY(120vh) rotate(720deg) translateX(50px);opacity:0.95}}
+
+/* Flores (brote) — ahora son <img> para respetar transparencia */
+.flower-img{position:absolute;display:block;transform:translateY(12px) scale(0);opacity:0;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.15));}
+.flower-img.bloom{animation:bloom 1200ms cubic-bezier(.2,.9,.25,1) forwards}
+/* tamaños por tipo para HTML <img> (fallback) */
+.flower-img.sunflower{width:40px;height:40px}
+.flower-img.small{width:22px;height:22px}
+
+/* SVG <image> elements: use transform-box so CSS transform scales from center */
+svg .flower-img{transform-box:fill-box;transform-origin:center;opacity:0;}
+svg .flower-img.bloom{opacity:1}
+
+@keyframes bloom{
+	0%{transform:translateY(18px) scale(0);opacity:0}
+	60%{transform:translateY(-6px) scale(1.08);opacity:1}
+	85%{transform:translateY(2px) scale(0.98)}
+ 100%{transform:translateY(0) scale(1);opacity:1}
+}
+
+
+/* Mensaje */
+.message{margin-top:18px;text-align:center}
+.card-footer{margin-top:14px;color:#6a524a}
+
+/* Responsivo */
+@media (max-width:520px){.card{padding:18px}.tree{width:260px;height:200px}}
+
+/* ajuste para que el árbol no superponga el footer en pantallas pequeñas */
+.tree{max-width:100%}
